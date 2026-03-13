@@ -1,23 +1,21 @@
-repeat task.wait() until game:IsLoaded()
+-- Services
+local Player = game.Players.LocalPlayer
+local Character = Player.Character or Player.CharacterAdded:Wait()
+local Humanoid = Character:WaitForChild("Humanoid")
 
-local OrionLib = loadstring(game:HttpGet("https://raw.githubusercontent.com/shlexware/Orion/main/source"))()
+-- Speed and Jump Toggles
+local function setStats(speed, jump)
+    Humanoid.WalkSpeed = speed
+    Humanoid.JumpPower = jump
+end
 
-local Window = OrionLib:MakeWindow({
-	Name = "Brainrot Hub",
-	HidePremium = false,
-	SaveConfig = false
-})
-
-local Main = Window:MakeTab({
-	Name = "Main",
-	Icon = "rbxassetid://4483345998"
-})
-
-Main:AddButton({
-	Name = "Hello",
-	Callback = function()
-		print("Button clicked")
-	end
-})
-
-OrionLib:Init()
+-- Auto-Bat Logic
+local function autoBat(enabled)
+    while enabled do
+        local bat = Player.Backpack:FindFirstChild("Bat") or Character:FindFirstChild("Bat")
+        if bat then
+            bat:Activate() -- Simulates clicking with the bat
+        end
+        task.wait(0.1)
+    end
+end
